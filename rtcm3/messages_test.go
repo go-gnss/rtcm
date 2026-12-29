@@ -52,6 +52,40 @@ func TestCoords(t *testing.T) {
 	}
 }
 
+// Re-encoding a field preserves its low bits even when its sign is wrong.
+// Check the first satellite's raw, unscaled corrections in the sample frames.
+func TestSSRSignedCorrections(t *testing.T) {
+	orbit, err := rtcm3.DeserializeMessage1057(readPayload(1057))
+	if err != nil {
+		t.Fatal(err)
+	}
+	gps := orbit.SatelliteData[0]
+	// DF365 is 0x3fd088 in the payload, a negative 22-bit value.
+	if got, want := gps.DeltaRadial, int32(-12152); got != want {
+		t.Errorf("1057 DeltaRadial = %d, want %d", got, want)
+	}
+
+	combined, err := rtcm3.DeserializeMessage1066(readPayload(1066))
+	if err != nil {
+		t.Fatal(err)
+	}
+	glo := combined.SatelliteData[0]
+	if got, want := glo.DeltaRadial, int32(8513); got != want {
+		t.Errorf("1066 DeltaRadial = %d, want %d", got, want)
+	}
+	if got, want := glo.DeltaClockC0, int32(-10510); got != want {
+		t.Errorf("1066 DeltaClockC0 = %d, want %d", got, want)
+	}
+
+	bias, err := rtcm3.DeserializeMessage1059(readPayload(1059))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := bias.SatelliteData[0].CodeBiases[0].CodeBias, int16(1); got != want {
+		t.Errorf("1059 CodeBias = %d, want %d", got, want)
+	}
+}
+
 func TestSerializeDeserialize(t *testing.T) {
 	for _, number := range messages {
 		binary := readPayload(uint(number))
