@@ -7,6 +7,10 @@ import (
 	"github.com/go-restruct/restruct"
 )
 
+// Use int64:N for signed corrections. The pinned restruct version checks
+// the low bit instead of the sign bit for narrower integer types
+// (go-restruct/restruct#61). N still specifies the exact width on the wire.
+
 // SSR GPS Orbit Correction
 type Message1057 struct {
 	AbstractMessage
@@ -21,12 +25,12 @@ type Message1057 struct {
 	SatelliteData            []struct {
 		SatelliteID        uint8 `struct:"uint8:6"`
 		IODE               uint8 `struct:"uint8"`
-		DeltaRadial        int32 `struct:"int32:22"`
-		DeltaAlongTrack    int32 `struct:"int32:20"`
-		DeltaCrossTrack    int32 `struct:"int32:20"`
-		DotDeltaRadial     int32 `struct:"int32:21"`
-		DotDeltaAlongTrack int32 `struct:"int32:19"`
-		DotDeltaCrossTrack int32 `struct:"int32:19"`
+		DeltaRadial        int32 `struct:"int64:22"`
+		DeltaAlongTrack    int32 `struct:"int64:20"`
+		DeltaCrossTrack    int32 `struct:"int64:20"`
+		DotDeltaRadial     int32 `struct:"int64:21"`
+		DotDeltaAlongTrack int32 `struct:"int64:19"`
+		DotDeltaCrossTrack int32 `struct:"int64:19"`
 	}
 }
 
@@ -55,9 +59,9 @@ type Message1058 struct {
 	Satellites               uint8  `struct:"uint8:6,sizeof=SatelliteData"`
 	SatelliteData            []struct {
 		SatelliteID  uint8 `struct:"uint8:6"`
-		DeltaClockC0 int32 `struct:"int32:22"`
-		DeltaClockC1 int32 `struct:"int32:21"`
-		DeltaClockC2 int32 `struct:"int32:27"`
+		DeltaClockC0 int32 `struct:"int64:22"`
+		DeltaClockC1 int32 `struct:"int64:21"`
+		DeltaClockC2 int32 `struct:"int64:27"`
 	}
 }
 
@@ -89,7 +93,7 @@ type Message1059 struct {
 		CodeBiasesProcessed uint8 `struct:"uint8:5,sizeof=CodeBiases"`
 		CodeBiases          []struct {
 			SignalTrackingModeIndicator uint8 `struct:"uint8:5"`
-			CodeBias                    int16 `struct:"int16:14"`
+			CodeBias                    int16 `struct:"int64:14"`
 		}
 	}
 }
@@ -121,15 +125,15 @@ type Message1060 struct {
 	SatelliteData            []struct {
 		SatelliteID        uint8 `struct:"uint8:6"`
 		IOD                uint8 `struct:"uint8"`
-		DeltaRadial        int32 `struct:"int32:22"`
-		DeltaAlongTrack    int32 `struct:"int32:20"`
-		DeltaCrossTrack    int32 `struct:"int32:20"`
-		DotDeltaRadial     int32 `struct:"int32:21"`
-		DotDeltaAlongTrack int32 `struct:"int32:19"`
-		DotDeltaCrossTrack int32 `struct:"int32:19"`
-		DeltaClockC0       int32 `struct:"int32:22"`
-		DeltaClockC1       int32 `struct:"int32:21"`
-		DeltaClockC2       int32 `struct:"int32:27"`
+		DeltaRadial        int32 `struct:"int64:22"`
+		DeltaAlongTrack    int32 `struct:"int64:20"`
+		DeltaCrossTrack    int32 `struct:"int64:20"`
+		DotDeltaRadial     int32 `struct:"int64:21"`
+		DotDeltaAlongTrack int32 `struct:"int64:19"`
+		DotDeltaCrossTrack int32 `struct:"int64:19"`
+		DeltaClockC0       int32 `struct:"int64:22"`
+		DeltaClockC1       int32 `struct:"int64:21"`
+		DeltaClockC2       int32 `struct:"int64:27"`
 	}
 }
 
@@ -218,12 +222,12 @@ type Message1063 struct {
 	SatelliteData            []struct {
 		SatelliteID        uint8 `struct:"uint8:5"`
 		IOD                uint8 `struct:"uint8"`
-		DeltaRadial        int32 `struct:"int32:22"`
-		DeltaAlongTrack    int32 `struct:"int32:20"`
-		DeltaCrossTrack    int32 `struct:"int32:20"`
-		DotDeltaRadial     int32 `struct:"int32:21"`
-		DotDeltaAlongTrack int32 `struct:"int32:19"`
-		DotDeltaCrossTrack int32 `struct:"int32:19"`
+		DeltaRadial        int32 `struct:"int64:22"`
+		DeltaAlongTrack    int32 `struct:"int64:20"`
+		DeltaCrossTrack    int32 `struct:"int64:20"`
+		DotDeltaRadial     int32 `struct:"int64:21"`
+		DotDeltaAlongTrack int32 `struct:"int64:19"`
+		DotDeltaCrossTrack int32 `struct:"int64:19"`
 	}
 }
 
@@ -252,9 +256,9 @@ type Message1064 struct {
 	Satellites               uint8  `struct:"uint8:6,sizeof=SatelliteData"`
 	SatelliteData            []struct {
 		SatelliteID  uint8 `struct:"uint8:5"`
-		DeltaClockC0 int32 `struct:"int32:22"`
-		DeltaClockC1 int32 `struct:"int32:21"`
-		DeltaClockC2 int32 `struct:"int32:27"`
+		DeltaClockC0 int32 `struct:"int64:22"`
+		DeltaClockC1 int32 `struct:"int64:21"`
+		DeltaClockC2 int32 `struct:"int64:27"`
 	}
 }
 
@@ -286,7 +290,7 @@ type Message1065 struct {
 		CodeBiasesProcessed uint8 `struct:"uint8:5,sizeof=CodeBiases"`
 		CodeBiases          []struct {
 			SignalTrackingModeIndicator uint8 `struct:"uint8:5"`
-			CodeBias                    int16 `struct:"int16:14"`
+			CodeBias                    int16 `struct:"int64:14"`
 		}
 	}
 }
@@ -318,15 +322,15 @@ type Message1066 struct {
 	SatelliteData            []struct {
 		SatelliteID        uint8 `struct:"uint8:5"`
 		IOD                uint8 `struct:"uint8"`
-		DeltaRadial        int32 `struct:"int32:22"`
-		DeltaAlongTrack    int32 `struct:"int32:20"`
-		DeltaCrossTrack    int32 `struct:"int32:20"`
-		DotDeltaRadial     int32 `struct:"int32:21"`
-		DotDeltaAlongTrack int32 `struct:"int32:19"`
-		DotDeltaCrossTrack int32 `struct:"int32:19"`
-		DeltaClockC0       int32 `struct:"int32:22"`
-		DeltaClockC1       int32 `struct:"int32:21"`
-		DeltaClockC2       int32 `struct:"int32:27"`
+		DeltaRadial        int32 `struct:"int64:22"`
+		DeltaAlongTrack    int32 `struct:"int64:20"`
+		DeltaCrossTrack    int32 `struct:"int64:20"`
+		DotDeltaRadial     int32 `struct:"int64:21"`
+		DotDeltaAlongTrack int32 `struct:"int64:19"`
+		DotDeltaCrossTrack int32 `struct:"int64:19"`
+		DeltaClockC0       int32 `struct:"int64:22"`
+		DeltaClockC1       int32 `struct:"int64:21"`
+		DeltaClockC2       int32 `struct:"int64:27"`
 	}
 }
 
